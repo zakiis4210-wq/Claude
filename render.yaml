@@ -1,0 +1,13 @@
+# Render.com へのデプロイ設定
+# https://render.com にリポジトリを接続すると、この設定で自動デプロイされます。
+services:
+  - type: web
+    name: task-manager
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      # データベースは永続ディスク上に置く（無料プランでは揮発する点に注意）
+      - key: TASKS_DB
+        value: /var/data/tasks.db

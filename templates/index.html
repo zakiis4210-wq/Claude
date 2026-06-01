@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>タスク管理ツール</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 タスク管理ツール</h1>
+      <p class="subtitle">やることを追加して、サクサク片付けよう</p>
+    </header>
+
+    <!-- 新規タスク追加フォーム -->
+    <form id="task-form" class="card">
+      <input type="text" id="title" placeholder="タスクを入力（例: 資料を作る）" required />
+      <div class="row">
+        <label>
+          優先度
+          <select id="priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <label>
+          締切
+          <input type="date" id="due_date" />
+        </label>
+        <label class="grow">
+          タグ
+          <input type="text" id="tags" placeholder="仕事, 緊急 (カンマ区切り)" />
+        </label>
+      </div>
+      <button type="submit">＋ 追加</button>
+    </form>
+
+    <!-- フィルター -->
+    <div class="filters">
+      <button class="filter active" data-filter="all">すべて</button>
+      <button class="filter" data-filter="active">未完了</button>
+      <button class="filter" data-filter="done">完了</button>
+      <span class="count" id="count"></span>
+    </div>
+
+    <!-- タスク一覧 -->
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty" class="empty hidden">タスクはまだありません 🎉</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

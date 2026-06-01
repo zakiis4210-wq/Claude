@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# データベース（ローカルのタスクデータは共有しない）
+*.db
+tasks.db
+
+# OS / エディタ
+.DS_Store
+.vscode/
+.idea/
